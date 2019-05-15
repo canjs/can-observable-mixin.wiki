@@ -4,7 +4,9 @@
 
 canReflect.convert .. exists ... 
 
-## Types 
+## Types
+
+Naming of the type functions: https://github.com/canjs/can-data-types/issues/14
 
 ```
 age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
