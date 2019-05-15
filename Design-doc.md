@@ -1,0 +1,187 @@
+# Open questions / notes
+
+## Reflect 
+
+canReflect.convert .. exists ... 
+
+## Types 
+
+age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
+age: types.convert(Number), //-> {[can.new]()}
+    ALTERNATES:
+    types.coerce(Number)
+
+age: types.maybeConvert(Number),
+    ALTERNATES:
+    age: types.loose(Number)
+
+age: types.check(Number)
+    ALTERNATES:
+    age: types.strict(Number)
+
+
+age: types.any 
+    - not "*"
+
+
+
+## Modules 
+
+can-define-class {DefineClass}
+    ¿ can-[define-]observable (-Array) ?
+    
+can-define-array {DefineArray}
+    ¿ can we name them this way ?
+        - locking problem 
+    ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
+    - needs to be proxied
+    - overwrites array methods so events will fire 
+
+can-stache-define-element
+
+## Props 
+
+class ExtendedDefineClass from DefineClass {
+    static seal = true;
+        - defaults to true
+    
+    static define = {
+        "any"
+            - default for properties
+            - conflicts?
+            - what about # for arrays
+            ¿ somehow default to maybe by default?
+
+        prop: PropDefinition
+            {
+                type: PrimitiveFunction 
+                    - don't call `new`, instead use `typeof`
+                type: Function 
+                    - use instance of
+                type: {[can.new], [can.isMember]},
+                    - strictness and coercion comes with the type 
+                    
+                default: primitive
+                default: object
+                    - can-define warns that the object is shared 
+                    ¿ Object.create it ?
+                    ¿ clone it ?
+                default: function.call(this, /*resolve*/)
+                    - calls and returns the value ... hard to have default functions
+                    - common place is views
+                    ¿ if type is Function, do we just take a function ?
+                defaultValue
+                get default(){
+                    return {}
+                },
+                default: {},
+
+                get(){},
+                set([newVal] [,lastSet, ¿resolve?]) {
+                    this.prop //-> side effect
+                    return returnValue 
+                        //-> 0 arguments ->
+                        //         undefined -> leaves current value 
+                        //         otherwise -> sets the value  
+                    ¿ why not value ... property needs to be bound to know something was set  ?
+                },
+                
+                async( resolve ){
+                    // COMPUTED
+                },
+                value( {listenTo, resolve} ) 
+                    ¿ resolve and resolve  ?
+
+                required: Boolean=false,
+                enumerable: Boolean,
+                serialize: function(value){}
+            }
+
+        
+        prop: Function
+            ¿ prevent returning default value ?
+        prop: {[can.new]}  
+        prop: primitiveValue (ex: prop: 0)
+            ¿ worth it ?
+            ¿ add string(TypeOf(primitiveValue)) ?
+    }
+    get prop(){ }
+    set prop(){ }
+
+    method(){}
+
+    // inherited 
+    listenTo()
+        ¿ bind click on elemeent ?
+
+    get(){},
+        ¿ are we going to have the proxy soon then might not be needed?
+        - if sealed is true ... you shouldn't even have a proxy.
+    set(){}
+
+    static [can.defineInstanceProperty]() //-> can-connect can add _saving
+}
+
+## DefineClass instances 
+
+### new DefineClass 
+
+var defineClass = new DefineClass({})
+
+- unsealed 
+
+### new ExtendedDefineClass
+
+new ExtendedDefineClass({propNotDefined: "value"})
+
+- can-define does not complain ...
+- but can-define-class should complain ... set seal to false  if you want this.
+
+
+### How to define "hungry" properties
+
+
+HungryDefineArrayOrObject {
+
+}
+
+HugryList  extends DefineArray {
+    define {
+        "#": {
+            type: type.maybeConvert([Hungry|DefineList]) // does not work
+        }
+    }
+}
+
+Hungry extends DefineClass {
+    define {
+        "*": {
+            type: type.maybeConvert([Hungry|DefineList]) // does not work
+        }
+    }
+}
+
+Todo extends DefineClass {
+    static define = {
+        meta: Hungry
+    }
+}
+
+
+var todo = new Todo();
+
+todo.meta = {
+    foo: {bar: {}}
+}
+
+todo.meta.foo.bar.zed = "ted"
+
+
+## Setting properties related to Type 
+
+class Type extends DefineClass {
+  static define = {prop: Number}
+}
+const instance = new Type();
+instance.prop = "1";  //-> throws `"1" is not a Number`
+instance.prop = null //-> throws `null is not a Number`
