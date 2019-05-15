@@ -45,6 +45,7 @@ can-stache-define-element
 
 ## Props 
 
+```
 class ExtendedDefineClass from DefineClass {
     - static seal = true;
         - defaults to true
@@ -125,6 +126,7 @@ class ExtendedDefineClass from DefineClass {
 
     static [can.defineInstanceProperty]() //-> can-connect can add _saving
 }
+```
 
 ## DefineClass instances 
 
