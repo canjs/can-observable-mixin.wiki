@@ -28,15 +28,16 @@ age: types.any
 
 ## Modules 
 
-can-define-class {DefineClass}
-    - ¿ can-[define-]observable (-Array) ?
+### can-define-class {DefineClass}
+
+- ¿ can-[define-]observable (-Array) ?
     
-can-define-array {DefineArray}
-    - ¿ can we name them this way ?
-        - locking problem 
-    - ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
-    - needs to be proxied
-    - overwrites array methods so events will fire 
+### can-define-array {DefineArray}
+- ¿ can we name them this way ?
+  - locking problem 
+- ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
+- needs to be proxied
+- overwrites array methods so events will fire 
 
 can-stache-define-element
 
