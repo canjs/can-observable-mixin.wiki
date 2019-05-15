@@ -45,44 +45,43 @@ can-stache-define-element
 
 ## Props 
 
-```
+
 class ExtendedDefineClass from DefineClass {
-    - static seal = true;
-        - defaults to true
+
+- static seal = true;
+        - defaults to true https://github.com/canjs/can-define-class/issues/35
     
-    - static define = {
-        - "any"
-            - default for properties
-            - conflicts?
-            - what about # for arrays
-            ¿ somehow default to maybe by default?
+- static define = {
+  - "any"
+    - default for properties
+    - conflicts?
+    - what about # for arrays
+    - ¿ somehow default to maybe by default?
 
-        - prop: PropDefinition
-            {
-                type: PrimitiveFunction 
-                    - don't call `new`, instead use `typeof`
-                type: Function 
-                    - use instance of
-                type: {[can.new], [can.isMember]},
-                    - strictness and coercion comes with the type 
-                    
-                default: primitive
-                default: object
-                    - can-define warns that the object is shared 
-                    ¿ Object.create it ?
-                    ¿ clone it ?
-                default: function.call(this, /*resolve*/)
-                    - calls and returns the value ... hard to have default functions
-                    - common place is views
-                    ¿ if type is Function, do we just take a function ?
-                defaultValue
-                get default(){
-                    return {}
-                },
-                default: {},
+  - prop: PropDefinition
+  {
+     - type: PrimitiveFunction 
+       - don't call `new`, instead use `typeof`
+     - type: Function 
+       - use instance of
+     - type: {[can.new], [can.isMember]},
+       - strictness and coercion comes with the type 
 
-                get(){},
-                set([newVal] [,lastSet, ¿resolve?]) {
+     - default: primitive
+     - default: object
+       - can-define warns that the object is shared 
+       - ¿ Object.create it ?
+       - ¿ clone it ?
+       - default: function.call(this, /*resolve*/)
+         - calls and returns the value ... hard to have default functions
+         - common place is views
+         - ¿ if type is Function, do we just take a function ?
+       - defaultValue
+       - get default(){ return {} },
+       - default: {},
+
+       - get(){},
+       - set([newVal] [,lastSet, ¿resolve?]) {
                     this.prop //-> side effect
                     return returnValue 
                         //-> 0 arguments ->
@@ -126,7 +125,6 @@ class ExtendedDefineClass from DefineClass {
 
     static [can.defineInstanceProperty]() //-> can-connect can add _saving
 }
-```
 
 ## DefineClass instances 
 
