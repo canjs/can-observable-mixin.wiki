@@ -6,6 +6,7 @@ canReflect.convert .. exists ...
 
 ## Types 
 
+```
 age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
 age: types.convert(Number), //-> {[can.new]()}
     ALTERNATES:
@@ -22,18 +23,18 @@ age: types.check(Number)
 
 age: types.any 
     - not "*"
-
+```
 
 
 ## Modules 
 
 can-define-class {DefineClass}
-    ¿ can-[define-]observable (-Array) ?
+    - ¿ can-[define-]observable (-Array) ?
     
 can-define-array {DefineArray}
-    ¿ can we name them this way ?
+    - ¿ can we name them this way ?
         - locking problem 
-    ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
+    - ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
     - needs to be proxied
     - overwrites array methods so events will fire 
 
@@ -42,17 +43,17 @@ can-stache-define-element
 ## Props 
 
 class ExtendedDefineClass from DefineClass {
-    static seal = true;
+    - static seal = true;
         - defaults to true
     
-    static define = {
-        "any"
+    - static define = {
+        - "any"
             - default for properties
             - conflicts?
             - what about # for arrays
             ¿ somehow default to maybe by default?
 
-        prop: PropDefinition
+        - prop: PropDefinition
             {
                 type: PrimitiveFunction 
                     - don't call `new`, instead use `typeof`
@@ -140,7 +141,7 @@ new ExtendedDefineClass({propNotDefined: "value"})
 
 ### How to define "hungry" properties
 
-
+```
 HungryDefineArrayOrObject {
 
 }
@@ -175,13 +176,15 @@ todo.meta = {
 }
 
 todo.meta.foo.bar.zed = "ted"
-
+```
 
 ## Setting properties related to Type 
 
+```js
 class Type extends DefineClass {
-  static define = {prop: Number}
+  static define = { prop: Number }
 }
 const instance = new Type();
 instance.prop = "1";  //-> throws `"1" is not a Number`
 instance.prop = null //-> throws `null is not a Number`
+```
