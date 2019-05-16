@@ -34,7 +34,7 @@ age: types.any
 
 - ¿ can-[define-]observable (-Array) ?
     
-### can-define-array {DefineArray}
+### can-define-array {DefineArray} https://github.com/canjs/can-define-class/issues/25
 - ¿ can we name them this way ?
   - locking problem 
 - ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
