@@ -119,7 +119,7 @@ class ExtendedDefineClass from DefineClass {
         ¿ bind click on elemeent ?
 
     get(){},
-        ¿ are we going to have the proxy soon then might not be needed?
+        ¿ are we going to have the proxy soon then might not be needed? https://github.com/canjs/can-define-class/issues/42
         - if sealed is true ... you shouldn't even have a proxy.
     set(){}
 
@@ -131,18 +131,21 @@ class ExtendedDefineClass from DefineClass {
 ### new DefineClass 
 
 var defineClass = new DefineClass({})
+- https://github.com/canjs/can-define-class/issues/43
 
 - unsealed 
 
 ### new ExtendedDefineClass
 
-new ExtendedDefineClass({propNotDefined: "value"})
+new ExtendedDefineClass({propNotDefined: "value"}) https://github.com/canjs/can-define-class/issues/44
 
 - can-define does not complain ...
 - but can-define-class should complain ... set seal to false  if you want this.
 
 
 ### How to define "hungry" properties
+
+https://github.com/canjs/can-define-class/issues/45
 
 ```
 HungryDefineArrayOrObject {
