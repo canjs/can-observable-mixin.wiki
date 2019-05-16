@@ -52,7 +52,7 @@ class ExtendedDefineClass from DefineClass {
         - defaults to true https://github.com/canjs/can-define-class/issues/35
     
 - static define = {
-  - "any"
+  - "any" - https://github.com/canjs/can-define-class/issues/36
     - default for properties
     - conflicts?
     - what about # for arrays
