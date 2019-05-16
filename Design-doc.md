@@ -67,7 +67,7 @@ class ExtendedDefineClass from DefineClass {
      - type: {[can.new], [can.isMember]},
        - strictness and coercion comes with the type 
 
-     - default: primitive
+     - default: primitive https://github.com/canjs/can-define-class/issues/37 https://github.com/canjs/can-define-class/issues/38
      - default: object
        - can-define warns that the object is shared 
        - ¿ Object.create it ?
@@ -77,11 +77,11 @@ class ExtendedDefineClass from DefineClass {
          - common place is views
          - ¿ if type is Function, do we just take a function ?
        - defaultValue
-       - get default(){ return {} },
+       - get default(){ return {} },  https://github.com/canjs/can-define-class/issues/39
        - default: {},
 
        - get(){},
-       - set([newVal] [,lastSet, ¿resolve?]) {
+       - set([newVal] [,lastSet, ¿resolve?]) { . https://github.com/canjs/can-define-class/issues/40
                     this.prop //-> side effect
                     return returnValue 
                         //-> 0 arguments ->
@@ -93,7 +93,7 @@ class ExtendedDefineClass from DefineClass {
                 async( resolve ){
                     // COMPUTED
                 },
-                value( {listenTo, resolve} ) 
+                value( {listenTo, resolve} ) https://github.com/canjs/can-define-class/issues/41
                     ¿ resolve and resolve  ?
 
                 required: Boolean=false,
