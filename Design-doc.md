@@ -1,5 +1,6 @@
 - [can-type](#can-type)
 - [DefineClass seal](#seal)
+- [DefineClass defaults](#defaults)
 - [DefineClass PropDefinitions](#propdefinitions)
 - [DefineClass PropDefinition](#propdefinition)
 - Other Types
