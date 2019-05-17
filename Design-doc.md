@@ -1,26 +1,67 @@
-# Open questions / notes
+## Big Example 
+
+The following example shows most of the possibilities:
+
+```js
+import {DefineClass, type} from "can/ecosystem";
+
+MyExampleType extends DefineClass {
+  static define = {
+
+  }
+
+  get property(){}
+  set property(){}
+
+  method(){}
+}
+```
 
 ## Reflect 
 
 canReflect.convert .. exists ... 
 
+## TypeObject
+
+### Properties:
+
+- `can.new(value)` - Throw if not allowed, otherwise converts to the type.
+- `can.isMember(value)` - Return true if a member of Type
+
+## ConstructorFunction 
+
+Any constructor function, including Builtins that pass `canReflect.isConstructorLike()`
+
+Examples:
+
+```
+Number
+class Todo {
+ method(){}
+}
+Date
+```
+
 ## can-type
 
 This is an improved `can-data-types`.  3.0 had a `can-types`.
 
-### `type.maybe( Type )`
+Issues:
+
+- [Should this be kept in can-data-types]
+- [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
+
+### `type.maybe( type: ConstructorFunction | TypeObject ) -> TypeObject`
 
 This converts a type `Type` to allow null and undefined.
 
 Params:
-- `Type` - A constructor function or `TypeObject`
+- `type` - A constructor function or `TypeObject`
 
 Returns:
 - A `TypeObject`
 
-
-
-Naming of the type functions: https://github.com/canjs/can-data-types/issues/14
+### `type.convert( type: ConstructorFunction | TypeObject ) -> TypeObject
 
 ```
 age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
