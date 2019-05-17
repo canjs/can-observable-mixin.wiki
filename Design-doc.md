@@ -347,11 +347,7 @@ class ExtendedDefineClass from DefineClass {
         - defaults to true https://github.com/canjs/can-define-class/issues/35
     
 - static define = {
-  - "any" - https://github.com/canjs/can-define-class/issues/36
-    - default for properties
-    - conflicts?
-    - what about # for arrays
-    - ¿ somehow default to maybe by default?
+
 
   - prop: PropDefinition
   {
@@ -362,35 +358,7 @@ class ExtendedDefineClass from DefineClass {
      - type: {[can.new], [can.isMember]},
        - strictness and coercion comes with the type 
 
-     - default: primitive https://github.com/canjs/can-define-class/issues/37 https://github.com/canjs/can-define-class/issues/38
-     - default: object
-       - can-define warns that the object is shared 
-       - ¿ Object.create it ?
-       - ¿ clone it ?
-       - default: function.call(this, /*resolve*/)
-         - calls and returns the value ... hard to have default functions
-         - common place is views
-         - ¿ if type is Function, do we just take a function ?
-       - defaultValue
-       - get default(){ return {} },  https://github.com/canjs/can-define-class/issues/39
-       - default: {},
-
-       - get(){},
-       - set([newVal] [,lastSet, ¿resolve?]) { . https://github.com/canjs/can-define-class/issues/40
-                    this.prop //-> side effect
-                    return returnValue 
-                        //-> 0 arguments ->
-                        //         undefined -> leaves current value 
-                        //         otherwise -> sets the value  
-                    ¿ why not value ... property needs to be bound to know something was set  ?
-                },
-                
-                async( resolve ){
-                    // COMPUTED
-                },
-                value( {listenTo, resolve} ) https://github.com/canjs/can-define-class/issues/41
-                    ¿ resolve and resolve  ?
-
+    
                 required: Boolean=false,
                 enumerable: Boolean,
                 serialize: function(value){}
