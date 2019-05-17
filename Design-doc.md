@@ -152,6 +152,18 @@ Issues:
 
 - [Provide a way to describe default propdefinitions](https://github.com/canjs/can-define-class/issues/36)
 
+
+### Other methods and properties
+
+- `static can.defineInstanceProperty` - so `can-connect` can add _saving
+- `listenTo` / `stopListening`
+- `get(prop)` and `set(prop, value)`
+
+Issues:
+
+- `get()` and `set()` should not work with a sealed instance. But if we add a proxy, what's the point of these?
+- How will StacheDefineElement be able to do `this.listenTo("click", function(){})`
+
 ### PropDefinitions
 
 Schema:
