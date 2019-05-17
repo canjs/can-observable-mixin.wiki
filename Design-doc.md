@@ -96,9 +96,19 @@ Params:
 Returns:
 - A `TypeObject`
 
-### `type.convert( type: ConstructorFunction | TypeObject ): TypeObject`
-### `type.maybeConvert( type: ConstructorFunction | TypeObject): ConstructorFunction | TypeObject`
-### `type.check( type: ConstructorFunction | TypeObject): ConstructorFunction | TypeObject`
+### `type.convert( type: ConstructorFunction ): TypeObject`
+
+Issues:
+
+- Can this be made to take a `TypeObject`?
+
+### `type.maybeConvert( type: ConstructorFunction | TypeObject): TypeObject`
+
+Issues:
+
+- Can this be made to take a `TypeObject`?
+
+### `type.check( type: ConstructorFunction | TypeObject): TypeObject`
 
 This will return a type that will throw if `can.new` is called with value that is not already the right 
 type.
