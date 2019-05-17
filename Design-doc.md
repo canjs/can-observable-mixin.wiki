@@ -2,7 +2,10 @@
 - [DefineClass seal](#seal)
 - [DefineClass PropDefinitions](#propdefinitions)
 - [DefineClass PropDefinition](#propdefinition)
-- 
+- Other Types
+  - [Reflect](#reflect)
+  - [TypeObject](#typeobject)
+  - [ConstructorFunction](#constructorfunction)
 
 ## Big Example 
 
