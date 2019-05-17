@@ -4,7 +4,16 @@
 
 canReflect.convert .. exists ... 
 
-## Types
+## can-type
+
+This is an improved `can-data-types`.  3.0 had a `can-types`.
+
+### `type.maybe( Type )`
+
+Params:
+- `Type` - A constructor function 
+
+
 
 Naming of the type functions: https://github.com/canjs/can-data-types/issues/14
 
