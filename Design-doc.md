@@ -43,6 +43,7 @@ Currently, we are going to release the following packages with associated export
   `import {type} from "can/ecosystem"`
 
 Issues:
+- Are these the right packages?
 - [Should define-class have a single export](https://github.com/canjs/can-define-class/issues/46)
 - [DefineArray package name](https://github.com/canjs/can-define-class/issues/25)
 - Does DefineArray inherit from Array? If it does, there will be bugs due check to Array.isArray assuming non observable.
