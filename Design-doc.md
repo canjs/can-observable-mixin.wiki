@@ -178,9 +178,10 @@ obj.foo //-> "bar"
 
 Issues:
 
+
 - [Should this be sealed or unsealed?](https://github.com/canjs/can-define-class/issues/43)
   - `DefineMap` is unsealed.
-
+- If sealed, should we allow initial properties? Justin says yes.
 
 
 
