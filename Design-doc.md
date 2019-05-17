@@ -227,7 +227,11 @@ Schema:
   get(){}
   set( [newVal] [,lastSet] ){}
   async( [resolve] ){}
-  value( {resolve, listenTo, stopListening, lastSet}){}
+  value( {resolve, listenTo, stopListening, lastSet}){},
+
+  required: Boolean=false,
+  enumerable: Boolean,
+  serialize(value):Any
 }
 ```
 
@@ -267,6 +271,9 @@ Example:
   value( {resolve, listenTo, stopListening, lastSet}){
     resolve(5);
   }
+  required: true,
+  enumerable: false
+  serialize: value => ""+value
 }
 ```
 
@@ -304,6 +311,22 @@ Issues:
 #### async 
 
 #### value
+
+#### required
+
+A value be passed on initialization. Undefined counts as being passed: `new Extended({prop: undefined})`.
+
+Issues:
+- Warn if `true` when there's a default property?
+
+#### enumerable
+
+If the property should be enumerable.  Non-enumerable properties are not serialized.
+
+
+#### serialize
+
+How to serialize the value.
 
 ## Other Types
 
