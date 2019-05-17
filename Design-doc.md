@@ -136,9 +136,19 @@ canReflect.new( type.any, {} ) //-> {}
 
 ## DefineClass
 
+Schema:
 
+```typescript
+class Extended extends DefineClass {
+  static seal = Boolean;
+  static define = PropDefinitions;
 
+  get PROP_NAME(){}
+  set PROP_NAME(){}
 
+  METHOD_NAME(){}
+}
+```
 
 ### PropDefinitions
 
