@@ -145,6 +145,7 @@ class Extended extends DefineClass {
   static define = PropDefinitions {
     [key: String]:
        Primitive |
+       PrimitiveFunction | 
        ConstructorFunction |
        TypeObject |
        PropDefinition |
@@ -257,16 +258,32 @@ Example:
 
 #### default
 
+Does the following based on the value:
+
+- `Primitive` - Uses that primitive value as a default value.
+- `Function` - Calls that function so that `this` is the instance. The return value of that function will be used as the initial value of the property.
+- `Object` - Warn user to use `get default(){}`.
+
 Issues:
 
 - [Allow providing a primitive as the default value](https://github.com/canjs/can-define-class/issues/37)
-
+- Support a `resolve`
+- It is hard to have default functions. If `type: Function` do we take a function if provided?
+- As an alternative to warning when an `Object` is passed, we could either clone it or `Object.create()` it.
 
 #### get default 
+
+Issues:
+
+- [Figure out a way to provide an object as the default value](https://github.com/canjs/can-define-class/issues/39)
 
 #### get
 
 #### set 
+
+Issues:
+
+- [Should we support other arguments?](https://github.com/canjs/can-define-class/issues/40)
 
 #### async 
 
