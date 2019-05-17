@@ -236,7 +236,7 @@ Example:
 class Extended extends DefineClass {
   static define = {
     age: 36,                    // Primitive
-    date: Number                // PrimitiveFunction
+    age: Number                 // PrimitiveFunction
     date: Date                  // Constructor function
     name: type.convert(String)  // TypeObject
     completed: {default: false} // PropDefinition
@@ -252,7 +252,7 @@ Depending on the key's value in a prop definition, the following will happen:
   
   Issues: 
   - [Allow primitives in place of a prop definition](https://github.com/canjs/can-define-class/issues/38)
-- `PrimitiveFunction` - Sets the type to the `ConstructorFunction` value. This will be have "strict" typing.  Primitives like `Number` will use a `typeof` check.
+- `PrimitiveFunction` - Sets the type to the `PrimitiveFunction`. This will be have "strict" typing.  Primitives like `Number` will use a `typeof` check to verify.
 - `ConstructorFunction` - Sets the type to the `ConstructorFunction` value. This will be have "strict" typing. Non primitives will use an `instanceof` check.
 - `TypeObject`- This will be the type, set as-is.
 - `PropDefinition` - If an object is passed, it will be treated as a `PropDefinition` object.
