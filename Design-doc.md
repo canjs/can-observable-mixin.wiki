@@ -132,23 +132,7 @@ canReflect.new( type.any, {} ) //-> {}
 
 ## DefineClass
 
-```typescript
-class Extended extends DefineClass {
-  static define = PropDefinitions {
-    [key: String]:
-       Primitive |
-       ConstructorFunction |
-       TypeObject |
-       PropDefinition |
-  }
 
-  get prop() {}
-  set prop(value) {}
-
-  method(){}
-
-}
-```
 
 PropDefinition:
 
@@ -172,6 +156,55 @@ PropDefinition:
   value( {resolve, listenTo, stopListening, lastSet}){}
 }
 ```
+
+### PropDefinitions
+
+Schema:
+
+```typescript
+class Extended extends DefineClass {
+  static define = PropDefinitions {
+    [key: String]:
+       Primitive |
+       ConstructorFunction |
+       TypeObject |
+       PropDefinition |
+  }
+}
+```
+
+Example:
+
+```js
+class Extended extends DefineClass {
+  static define = {
+    age: 36,                    // Primitive
+    date: Number                // Constructor function
+    date: Date                  // Constructor function
+    name: type.convert(String)  // TypeObject
+    completed: {default: false} // PropDefinition
+  }
+}
+```
+
+Depending on the key's value in a prop definition, the following will happen:
+
+- `Primitive` - Uses the primitive as the default 
+  value.  This also sets the `type` to match the type of 
+  the primitive value.
+- `ConstructorFunction` - Sets the type to the `ConstructorFunction` value. This will be have "strict" typing. IE: Primitives like `Number` will use a `typeof` check and non primitives will use an `instanceof` check.
+- `TypeObject`- This will be the type, set as-is.
+- `PropDefinition` - If an object is passed, it will be treated as a `PropDefinition` object.
+
+Issues:
+
+- What if the `PropDefinition` object is empty? This was a shorthand for the `any` type in `can-define`.
+- What if a function is specified? Could this be treated as a default value too? This would be nice for views:
+  ```js
+  static define = {
+    renderer: stache("{{foo}}")
+  }
+  ```
 
 ## Props 
 
