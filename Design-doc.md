@@ -17,6 +17,28 @@ MyExampleType extends DefineClass {
 }
 ```
 
+## Packages, modules and exports
+
+Currently, we are going to release the following packages with associated exports and named `can/ecosystem` exports:
+
+- `can-define-class` exports the `DefineClass` constructor. `import {DefineClass} from "can/ecosystem";
+-  
+
+### can-define-class {DefineClass}
+
+- ¿ can-[define-]observable (-Array) ?
+    
+### can-define-array {DefineArray} https://github.com/canjs/can-define-class/issues/25
+- ¿ can we name them this way ?
+  - locking problem 
+- ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
+- needs to be proxied
+- overwrites array methods so events will fire 
+
+can-stache-define-element
+
+
+
 ## Reflect 
 
 canReflect.convert .. exists ... 
@@ -51,17 +73,7 @@ Issues:
 - [Should this be kept in can-data-types]
 - [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
 
-### `type.maybe( type: ConstructorFunction | TypeObject ) -> TypeObject`
-
-This converts a type `Type` to allow null and undefined.
-
-Params:
-- `type` - A constructor function or `TypeObject`
-
-Returns:
-- A `TypeObject`
-
-### `type.convert( type: ConstructorFunction | TypeObject ) -> TypeObject
+Examples:
 
 ```
 age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
@@ -82,21 +94,35 @@ age: types.any
     - not "*"
 ```
 
+### `type.maybe( type: ConstructorFunction | TypeObject ): TypeObject`
 
-## Modules 
+This converts a type `Type` to allow null and undefined.
 
-### can-define-class {DefineClass}
+Params:
+- `type` - A constructor function or `TypeObject`
 
-- ¿ can-[define-]observable (-Array) ?
-    
-### can-define-array {DefineArray} https://github.com/canjs/can-define-class/issues/25
-- ¿ can we name them this way ?
-  - locking problem 
-- ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
-- needs to be proxied
-- overwrites array methods so events will fire 
+Returns:
+- A `TypeObject`
 
-can-stache-define-element
+### `type.convert( type: ConstructorFunction | TypeObject ): TypeObject`
+### `type.check( type: ConstructorFunction | TypeObject): ConstructorFunction | TypeObject`
+
+This will return a type that will throw if `can.new` is called with value that is not already the right 
+type.
+
+```js
+canReflect.new( type.check(String), 1 ) //-> throws
+```
+
+### `type.any: TypeObject`
+
+A type that allows anything to be set.
+
+```js
+canReflect.new( type.any, 1 ) //-> 1
+canReflect.new( type.any, {} ) //-> {}
+```
+
 
 ## Props 
 
