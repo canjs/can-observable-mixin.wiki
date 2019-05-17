@@ -1,3 +1,7 @@
+- [can-type](#can-type)
+- [DefineClass PropDefinitions](#propdefinitions)
+- [DefineClass PropDefinition](#propdefinition)
+
 ## Big Example 
 
 The following example shows most of the possibilities:
