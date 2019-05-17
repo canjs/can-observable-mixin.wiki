@@ -345,14 +345,17 @@ Example:
 Does the following based on the value:
 
 - `Primitive` - Uses that primitive value as a default value.
-- `Function` - Calls that function so that `this` is the instance. The return value of that function will be used as the initial value of the property.
+- `Function` - Uses that primitive value as a default value.
+  ```
+  static define = { myRenderer: { default: stache(`look at me`) } };
+  ```
+  If you want a new function to be created everytime, use `get default(){}`
 - `Object` - Warn user to use `get default(){}`.
 
 Issues:
 
 - [Allow providing a primitive as the default value](https://github.com/canjs/can-define-class/issues/37)
 - Support a `resolve`
-- It is hard to have default functions. If `type: Function` do we take a function if provided?
 - As an alternative to warning when an `Object` is passed, we could either clone it or `Object.create()` it.
 
 #### get default 
