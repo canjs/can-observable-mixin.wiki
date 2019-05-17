@@ -118,6 +118,13 @@ Schema:
 ```typescript
 class Extended extends DefineClass {
   static seal = Boolean;
+  
+  static defaults = Primitive |
+       PrimitiveFunction | 
+       ConstructorFunction |
+       TypeObject |
+       PropDefinition;
+
   static define = PropDefinitions;
 
   get PROP_NAME(){}
@@ -134,6 +141,15 @@ Controls if the object is sealed or not.
 Issues:
 
 - [Decide if sealed should be the default](https://github.com/canjs/can-define-class/issues/35)
+
+### defaults 
+
+This would describe the default property definition object. This would be used for all properties for the 
+object. The possible values would match the key values of a PropDefinitions object.
+
+Issues:
+
+- [Provide a way to describe default propdefinitions](https://github.com/canjs/can-define-class/issues/36)
 
 ### PropDefinitions
 
