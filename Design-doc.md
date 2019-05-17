@@ -1,4 +1,6 @@
 - [can-type](#can-type)
+- [new ExtendedDefineClass](#new-extendeddefineclass-keystring-any-)
+- [new DefineClass](#new-defineclassobject-keystring-any-)
 - [DefineClass seal](#seal)
 - [DefineClass defaults](#defaults)
 - [DefineClass PropDefinitions](#propdefinitions)
