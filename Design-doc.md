@@ -134,28 +134,7 @@ canReflect.new( type.any, {} ) //-> {}
 
 
 
-PropDefinition:
 
-```typescript
-{
-  type: 
-        TypeObject | 
-        ConstructorFunction | 
-        FunctionFunction      //?
-
-  default: 
-        Primitive |
-        Function |
-        Object
-
-  get default(){}
-  
-  get(){}
-  set( [newVal] [,lastSet, ¿resolve?] ){}
-  async(resolve , lastSet){}
-  value( {resolve, listenTo, stopListening, lastSet}){}
-}
-```
 
 ### PropDefinitions
 
@@ -205,6 +184,70 @@ Issues:
     renderer: stache("{{foo}}")
   }
   ```
+### PropDefinition
+
+Schema:
+
+```typescript
+{
+  type: 
+        TypeObject | 
+        ConstructorFunction | 
+        FunctionFunction      //?
+
+  default: 
+        Primitive |
+        Function |
+        Object
+
+  get default(){}
+  
+  get(){}
+  set( [newVal] [,lastSet, ¿resolve?] ){}
+  async( [resolve] ){}
+  value( {resolve, listenTo, stopListening, lastSet}){}
+}
+```
+
+Example:
+
+```js
+{
+  type: type.convert(String) // TypeObject
+  type: Date                 // ConstructorFunction
+  type: Number               // ConstructorFunction
+  type: Function             // FunctionFunction ??
+
+  default: 1                 // Primitive
+  default(){ return {}; }    // Function
+  default: {}                // Object
+
+  get default(){ return {}; }
+  
+  get(){
+    return this.first + " " + this.last;
+  }
+  set(){
+    this.sideEffect = 1;
+  }
+  set(value){ 
+    return value;
+  }
+  set(value, currentValue){
+    return currentValue;
+  } 
+  async(){
+    return Todo.getList();
+  }
+  async(resolve){
+    Todo.getList().then(resolve);
+  }
+  value( {resolve, listenTo, stopListening, lastSet}){
+    resolve(5);
+  }
+}
+```
+
 
 ## Props 
 
