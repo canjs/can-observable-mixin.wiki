@@ -1,4 +1,5 @@
 - [can-type](#can-type)
+- [DefineClass seal](#seal)
 - [DefineClass PropDefinitions](#propdefinitions)
 - [DefineClass PropDefinition](#propdefinition)
 
@@ -149,6 +150,14 @@ class Extended extends DefineClass {
   METHOD_NAME(){}
 }
 ```
+
+### seal
+
+Controls if the object is sealed or not.
+
+Issues:
+
+- [Decide if sealed should be the default](https://github.com/canjs/can-define-class/issues/35)
 
 ### PropDefinitions
 
