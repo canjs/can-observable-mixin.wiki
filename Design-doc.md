@@ -97,6 +97,7 @@ Returns:
 - A `TypeObject`
 
 ### `type.convert( type: ConstructorFunction | TypeObject ): TypeObject`
+### `type.maybeConvert( type: ConstructorFunction | TypeObject): ConstructorFunction | TypeObject`
 ### `type.check( type: ConstructorFunction | TypeObject): ConstructorFunction | TypeObject`
 
 This will return a type that will throw if `can.new` is called with value that is not already the right 
