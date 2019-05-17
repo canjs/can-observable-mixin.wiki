@@ -21,27 +21,32 @@ MyExampleType extends DefineClass {
 
 Currently, we are going to release the following packages with associated exports and named `can/ecosystem` exports:
 
-- `can-define-class` exports the `DefineClass` constructor. `import {DefineClass} from "can/ecosystem";
--  
+- `can-define-class` exports the `DefineClass` constructor. 
+  `import {DefineClass} from "can/ecosystem"`
+- `can-define-array` exports the `DefineArray` constructor.
+  `import {DefineArray} from "can/ecosystem"`
+- `can-stache-define-element` exports the `StacheDefineElement` constructor.
+  `import {StacheDefineElement} from "can/ecosystem"`
+-  `can-type` exports an object of properties and methods. 
+  `import {type} from "can/ecosystem"`
 
-### can-define-class {DefineClass}
-
-- ¿ can-[define-]observable (-Array) ?
-    
-### can-define-array {DefineArray} https://github.com/canjs/can-define-class/issues/25
-- ¿ can we name them this way ?
-  - locking problem 
-- ¿ Does it inherit from array - if so ... bugs fixes for the rest of canjs Array.isArray() ?
-- needs to be proxied
-- overwrites array methods so events will fire 
-
-can-stache-define-element
-
+Issues:
+- [Should define-class have a single export](https://github.com/canjs/can-define-class/issues/46)
+- [DefineArray package name](https://github.com/canjs/can-define-class/issues/25)
+- Does DefineArray inherit from Array? If it does, there will be bugs due check to Array.isArray assuming non observable.
+  - DefineArray overwrites array methods so events will fire. This is why an Array type is needed.
+  - A proxy version of DefineArray is very useful / important. However, is this incompatible with `class`?
+- Is there a "version locking problem" with having can-define-class and can-define-list?  cc @kevin 
 
 
 ## Reflect 
 
-canReflect.convert .. exists ... 
+The following are some important methods:
+
+- `canReflect.convert()`
+- `canReflect.new()`
+- `canReflect.isConstructorLike()`
+- `canReflect.isMember()` ... does this exist?
 
 ## TypeObject
 
@@ -68,11 +73,6 @@ Date
 
 This is an improved `can-data-types`.  3.0 had a `can-types`.
 
-Issues:
-
-- [Should this be kept in can-data-types]
-- [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
-
 Examples:
 
 ```
@@ -93,6 +93,13 @@ age: types.check(Number)
 age: types.any 
     - not "*"
 ```
+
+Issues:
+
+- [Should this be kept in can-data-types]
+- [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
+
+
 
 ### `type.maybe( type: ConstructorFunction | TypeObject ): TypeObject`
 
