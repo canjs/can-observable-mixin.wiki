@@ -2,6 +2,7 @@
 - [DefineClass seal](#seal)
 - [DefineClass PropDefinitions](#propdefinitions)
 - [DefineClass PropDefinition](#propdefinition)
+- 
 
 ## Big Example 
 
@@ -44,35 +45,7 @@ Issues:
 - Is there a "version locking problem" with having can-define-class and can-define-list?  cc @kevin 
 
 
-## Reflect 
 
-The following are some important methods:
-
-- `canReflect.convert()`
-- `canReflect.new()`
-- `canReflect.isConstructorLike()`
-- `canReflect.isMember()` ... does this exist?
-
-## TypeObject
-
-### Properties:
-
-- `can.new(value)` - Throw if not allowed, otherwise converts to the type.
-- `can.isMember(value)` - Return true if a member of Type
-
-## ConstructorFunction 
-
-Any constructor function, including Builtins that pass `canReflect.isConstructorLike()`
-
-Examples:
-
-```
-Number
-class Todo {
- method(){}
-}
-Date
-```
 
 ## can-type
 
@@ -311,6 +284,37 @@ Issues:
 #### async 
 
 #### value
+
+## Other Types
+
+### Reflect 
+
+The following are some important methods:
+
+- `canReflect.convert()`
+- `canReflect.new()`
+- `canReflect.isConstructorLike()`
+- `canReflect.isMember()` ... does this exist?
+
+### TypeObject
+
+#### Properties:
+
+- `can.new(value)` - Throw if not allowed, otherwise converts to the type.
+- `can.isMember(value)` - Return true if a member of Type
+
+### ConstructorFunction 
+
+Any constructor function, including Builtins that pass `canReflect.isConstructorLike()`
+
+Examples:
+
+```
+class Todo {
+ method(){}
+}
+Date
+```
 
 
 
