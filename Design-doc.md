@@ -135,6 +135,41 @@ class Extended extends DefineClass {
 }
 ```
 
+### new ExtendedDefineClass({ [key:String]: Any })
+
+Create an instance of a defined class.
+
+Issues:
+
+- [What should happen with properties that were not pre-defined](https://github.com/canjs/can-define-class/issues/44)? For example:
+  ```js
+  new ExtendedDefineClass({propNotDefined: "value"})
+  ```
+  `can-define` does not complain. 
+
+  Solution: set seal to false if you want to enable this.
+
+
+### new DefineClass(Object{ [key:String]: Any }) 
+
+Creates an instance of a define class.
+
+Example:
+
+```js
+const obj = new DefineClass({ foo: "bar" })
+
+obj.foo //-> "bar"
+```
+
+Issues:
+
+- [Should this be sealed or unsealed?](https://github.com/canjs/can-define-class/issues/43)
+  - `DefineMap` is unsealed.
+
+
+
+
 ### seal
 
 Controls if the object is sealed or not.
@@ -373,72 +408,7 @@ Date
 
 
 
-## Props 
 
-
-class ExtendedDefineClass from DefineClass {
-
-- static seal = true;
-        - defaults to true https://github.com/canjs/can-define-class/issues/35
-    
-- static define = {
-
-
-  - prop: PropDefinition
-  {
-     - type: PrimitiveFunction 
-       - don't call `new`, instead use `typeof`
-     - type: Function 
-       - use instance of
-     - type: {[can.new], [can.isMember]},
-       - strictness and coercion comes with the type 
-
-    
-                required: Boolean=false,
-                enumerable: Boolean,
-                serialize: function(value){}
-            }
-
-        
-        prop: Function
-            ¿ prevent returning default value ?
-        prop: {[can.new]}  
-        prop: primitiveValue (ex: prop: 0)
-            ¿ worth it ?
-            ¿ add string(TypeOf(primitiveValue)) ?
-    }
-    get prop(){ }
-    set prop(){ }
-
-    method(){}
-
-    // inherited 
-    listenTo()
-        ¿ bind click on elemeent ?
-
-    get(){},
-        ¿ are we going to have the proxy soon then might not be needed? https://github.com/canjs/can-define-class/issues/42
-        - if sealed is true ... you shouldn't even have a proxy.
-    set(){}
-
-    static [can.defineInstanceProperty]() //-> can-connect can add _saving
-}
-
-## DefineClass instances 
-
-### new DefineClass 
-
-var defineClass = new DefineClass({})
-- https://github.com/canjs/can-define-class/issues/43
-
-- unsealed 
-
-### new ExtendedDefineClass
-
-new ExtendedDefineClass({propNotDefined: "value"}) https://github.com/canjs/can-define-class/issues/44
-
-- can-define does not complain ...
-- but can-define-class should complain ... set seal to false  if you want this.
 
 
 ### How to define "hungry" properties
