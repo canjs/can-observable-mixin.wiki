@@ -10,8 +10,13 @@ This is an improved `can-data-types`.  3.0 had a `can-types`.
 
 ### `type.maybe( Type )`
 
+This converts a type `Type` to allow null and undefined.
+
 Params:
-- `Type` - A constructor function 
+- `Type` - A constructor function or `TypeObject`
+
+Returns:
+- A `TypeObject`
 
 
 
