@@ -75,7 +75,7 @@ This is an improved `can-data-types`.  3.0 had a `can-types`.
 
 Examples:
 
-```
+```js
 age: types.maybe(Number), //-> {[can.new](), schema: {type:"or", values: [Number, null]}}
 age: types.convert(Number), //-> {[can.new]()}
     ALTERNATES:
@@ -130,6 +130,48 @@ canReflect.new( type.any, 1 ) //-> 1
 canReflect.new( type.any, {} ) //-> {}
 ```
 
+## DefineClass
+
+```typescript
+class Extended extends DefineClass {
+  static define = PropDefinitions {
+    [key: String]:
+       Primitive |
+       ConstructorFunction |
+       TypeObject |
+       PropDefinition |
+  }
+
+  get prop() {}
+  set prop(value) {}
+
+  method(){}
+
+}
+```
+
+PropDefinition:
+
+```typescript
+{
+  type: 
+        TypeObject | 
+        ConstructorFunction | 
+        FunctionFunction      //?
+
+  default: 
+        Primitive |
+        Function |
+        Object
+
+  get default(){}
+  
+  get(){}
+  set( [newVal] [,lastSet, ¿resolve?] ){}
+  async(resolve , lastSet){}
+  value( {resolve, listenTo, stopListening, lastSet}){}
+}
+```
 
 ## Props 
 
