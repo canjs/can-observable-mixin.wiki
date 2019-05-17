@@ -171,6 +171,9 @@ Depending on the key's value in a prop definition, the following will happen:
 - `Primitive` - Uses the primitive as the default 
   value.  This also sets the `type` to match the type of 
   the primitive value.
+  
+  Issues: 
+  - [Allow primitives in place of a prop definition](https://github.com/canjs/can-define-class/issues/38)
 - `ConstructorFunction` - Sets the type to the `ConstructorFunction` value. This will be have "strict" typing. IE: Primitives like `Number` will use a `typeof` check and non primitives will use an `instanceof` check.
 - `TypeObject`- This will be the type, set as-is.
 - `PropDefinition` - If an object is passed, it will be treated as a `PropDefinition` object.
@@ -203,7 +206,7 @@ Schema:
   get default(){}
   
   get(){}
-  set( [newVal] [,lastSet, ¿resolve?] ){}
+  set( [newVal] [,lastSet] ){}
   async( [resolve] ){}
   value( {resolve, listenTo, stopListening, lastSet}){}
 }
@@ -247,6 +250,26 @@ Example:
   }
 }
 ```
+
+#### type 
+
+#### default
+
+Issues:
+
+- [Allow providing a primitive as the default value](https://github.com/canjs/can-define-class/issues/37)
+
+
+#### get default 
+
+#### get
+
+#### set 
+
+#### async 
+
+#### value
+
 
 
 ## Props 
