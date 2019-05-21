@@ -83,7 +83,7 @@ Issues:
 
 - [Should this be kept in can-data-types]
 - [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
-
+- Recursive / Hungry types 
 
 
 ### `type.maybe( type: ConstructorFunction | TypeObject ): TypeObject`
