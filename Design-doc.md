@@ -382,10 +382,7 @@ Issues:
 
 #### required
 
-A value be passed on initialization. Undefined counts as being passed: `new Extended({prop: undefined})`.
-
-Issues:
-- Warn if `true` when there's a default property?
+A value be passed on initialization. Undefined counts as being passed: `new Extended({prop: undefined})`. These checks are removed in production. Warn if `true` when there's a default property definition?
 
 #### enumerable
 
