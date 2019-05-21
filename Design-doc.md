@@ -84,7 +84,7 @@ Issues:
 - [Should this be kept in can-data-types]
 - [Naming of the type functions](https://github.com/canjs/can-data-types/issues/14)
 - Recursive / Hungry types 
-- Should we check in production?
+- Should we check in production? __No__.
 
 
 ### `type.maybe( type: ConstructorFunction | TypeObject | ReturnTypeFunction ): TypeObject`
@@ -195,7 +195,7 @@ Controls if the object is sealed or not.
 Issues:
 
 - [Decide if sealed should be the default](https://github.com/canjs/can-define-class/issues/35)
-- Should we seal in production?
+- Should we seal in production? __No__ if performance is worse.
 
 ### defaults 
 
