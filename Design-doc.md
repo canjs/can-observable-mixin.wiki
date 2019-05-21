@@ -244,7 +244,8 @@ class Extended extends DefineClass {
     age: Number                 // PrimitiveFunction
     date: Date                  // Constructor function
     name: type.convert(String)  // TypeObject
-    completed: {default: false} // PropDefinition
+    completed: {default: false} // PropDefinition,
+    renderer: stache("{{foo}}") // Function
   }
 }
 ```
@@ -261,16 +262,10 @@ Depending on the key's value in a prop definition, the following will happen:
 - `ConstructorFunction` - Sets the type to the `ConstructorFunction` value. This will be have "strict" typing. Non primitives will use an `instanceof` check.
 - `TypeObject`- This will be the type, set as-is.
 - `PropDefinition` - If an object is passed, it will be treated as a `PropDefinition` object.
+- `Function` - If a function instance is passed, it will be treated as a default value and the `type` set to `Function`.
 
-Issues:
 
-- What if the `PropDefinition` object is empty? This was a shorthand for the `any` type in `can-define`.
-- What if a function is specified? Could this be treated as a default value too? This would be nice for views:
-  ```js
-  static define = {
-    renderer: stache("{{foo}}")
-  }
-  ```
+
 ### PropDefinition
 
 Schema:
@@ -342,6 +337,10 @@ Example:
   serialize: value => ""+value
 }
 ```
+
+Issues:
+
+- What if the `PropDefinition` object is empty? This was a shorthand for the `any` type in `can-define`.__PUNT__
 
 #### type 
 
