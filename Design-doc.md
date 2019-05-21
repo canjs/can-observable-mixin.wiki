@@ -174,14 +174,16 @@ Example:
 const obj = new DefineClass({ foo: "bar" })
 
 obj.foo //-> "bar"
+
+obj.zed  = "abc" //-> works
 ```
 
 Issues:
 
 
-- [Should this be sealed or unsealed?](https://github.com/canjs/can-define-class/issues/43)
+- [Should this be sealed or unsealed?](https://github.com/canjs/can-define-class/issues/43) - ANSWER: unsealed.
   - `DefineMap` is unsealed.
-- If sealed, should we allow initial properties? Justin says yes.
+- If sealed, should we allow initial properties? Justin says yes. (doesn't matter anymore)
 
 
 
