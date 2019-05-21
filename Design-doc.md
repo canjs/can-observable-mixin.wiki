@@ -393,6 +393,34 @@ If the property should be enumerable.  Non-enumerable properties are not seriali
 
 How to serialize the value.
 
+## DefineArray 
+
+```
+class Extended extends DefineClass {
+  static items = Primitive |
+       PrimitiveFunction | 
+       ConstructorFunction |
+       TypeObject |
+       PropDefinition;
+
+  static seal = Boolean;
+  
+  static propertyDefaults = Primitive |
+       PrimitiveFunction | 
+       ConstructorFunction |
+       TypeObject |
+       PropDefinition;
+
+  static define = PropDefinitions;
+
+  get PROP_NAME(){}
+  set PROP_NAME(){}
+
+  METHOD_NAME(){}
+}
+```
+
+
 ## Other Types
 
 ### Reflect 
