@@ -134,7 +134,7 @@ Schema:
 class Extended extends DefineClass {
   static seal = Boolean;
   
-  static defaults = Primitive |
+  static propertyDefaults = Primitive |
        PrimitiveFunction | 
        ConstructorFunction |
        TypeObject |
