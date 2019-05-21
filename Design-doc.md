@@ -86,7 +86,7 @@ Issues:
 - Recursive / Hungry types 
 
 
-### `type.maybe( type: ConstructorFunction | TypeObject ): TypeObject`
+### `type.maybe( type: ConstructorFunction | TypeObject | ReturnTypeFunction ): TypeObject`
 
 This converts a type `Type` to allow null and undefined.
 
@@ -96,19 +96,19 @@ Params:
 Returns:
 - A `TypeObject`
 
-### `type.convert( type: ConstructorFunction ): TypeObject`
+### `type.convert( type: ConstructorFunction | ReturnTypeFunction ): TypeObject`
 
 Issues:
 
 - Can this be made to take a `TypeObject`?
 
-### `type.maybeConvert( type: ConstructorFunction | TypeObject): TypeObject`
+### `type.maybeConvert( type: ConstructorFunction | TypeObject | ReturnTypeFunction): TypeObject`
 
 Issues:
 
 - Can this be made to take a `TypeObject`?
 
-### `type.check( type: ConstructorFunction | TypeObject): TypeObject`
+### `type.check( type: ConstructorFunction | TypeObject | ReturnTypeFunction): TypeObject`
 
 This will return a type that will throw if `can.new` is called with value that is not already the right 
 type.
